@@ -1,0 +1,974 @@
+/*
+Theme Name: CMS 2 Project
+Author: Holly Davis
+Description: A destination showcase theme for Niagara Falls.
+Version: 1.0
+*/
+
+/* Fonts: Fraunces (soft serif) for headings, Karla (clean sans-serif) for body text.
+   Loaded in functions.php with wp_enqueue_style() */
+
+/* 
+   COLOUR PALETTE
+   Inspired by the falls lit up at night: a navy night sky,
+   lavender and mauve illumination, and pale pink mist.
+  */
+:root {
+    --mist: #F5E6E8;        /* page background */
+    --lavender: #D5C6E0;    /* soft section backgrounds, light text on navy */
+    --periwinkle: #AAA1C8;  /* button hover */
+    --mauve: #967AA1;       /* accents: borders, underlines, focus outlines */
+    --night: #192A51;       /* main text, header, footer, buttons */
+
+    --font-heading: 'Fraunces', Georgia, serif;
+    --font-body: 'Karla', 'Helvetica Neue', Arial, sans-serif;
+
+    /* Side spacing: at least 1.25rem, and keeps content within 1100px on big screens */
+    --page-gutter: max(1.25rem, calc((100% - 1100px) / 2));
+}
+
+/* base styles*/
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--mist);
+    color: var(--night);
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Font size hierarchy: h1 largest, then h2, then h3 */
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    margin: 0 0 0.75rem;
+}
+
+a {
+    color: var(--night);
+    text-decoration-color: var(--mauve);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    text-decoration-thickness: 2px;
+}
+
+/* Visible outline for keyboard users */
+:focus-visible {
+    outline: 3px solid var(--mauve);
+    outline-offset: 3px;
+}
+
+/* Button: one consistent style used across the site */
+.button {
+    display: inline-block;
+    background: var(--night);
+    color: var(--mist);
+    padding: 0.85rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.button:hover {
+    background: var(--periwinkle);
+    color: var(--night);
+}
+
+/*  header styles */
+.site-header {
+    background: var(--night);
+    padding: 1rem var(--page-gutter);
+}
+
+/* Main header row (the flex layout moved here so the widget area can sit above it) */
+.header-main {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Header widget area: thin strip at the very top of the header */
+.header-widgets {
+    color: var(--lavender);
+    font-size: 0.875rem;
+    text-align: center;
+    padding-bottom: 0.75rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(213, 198, 224, 0.3);
+}
+
+.header-widgets p {
+    margin: 0;
+}
+
+.header-widgets a {
+    color: var(--mist);
+}
+
+.header-widget-title {
+    font-size: 1rem;
+    color: var(--mist);
+    margin-bottom: 0.25rem;
+}
+
+.site-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--mist);
+    text-decoration: none;
+}
+
+.nav-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+}
+
+.nav-menu a {
+    display: inline-block;
+    padding: 0.25rem 0;
+    color: var(--lavender);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-menu a:hover,
+.nav-menu .current-menu-item > a {
+    color: var(--mist);
+    border-bottom-color: var(--mauve);
+}
+
+.site-header :focus-visible {
+    outline-color: var(--lavender);
+}
+
+/* Header tools: social icons + search, grouped together */
+.header-tools {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* Social media icons */
+.social-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;   /* 44px: comfortable tap size on mobile */
+    height: 2.75rem;
+    border-radius: 50%;
+    color: var(--lavender);
+    font-size: 1.25rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-links a:hover {
+    background: var(--mauve);
+    color: var(--mist);
+}
+
+/* hero styles */
+.hero {
+    position: relative;
+    background: var(--night);
+}
+
+.hero-image {
+    width: 100%;
+    height: clamp(380px, 70vh, 720px);
+    object-fit: cover;
+}
+
+/* Dark fade at the bottom of the photo so the white text is readable */
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(25, 42, 81, 0.9) 0%,
+        rgba(25, 42, 81, 0.35) 50%,
+        rgba(25, 42, 81, 0) 80%
+    );
+}
+
+.hero-content {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1;
+    padding: 2rem var(--page-gutter) 2.5rem;
+}
+
+.hero-title {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+    color: var(--mist);
+    max-width: 12ch;
+    margin-bottom: 0.5rem;
+}
+
+.hero-tagline {
+    font-size: 1.125rem;
+    color: var(--lavender);
+    max-width: 40ch;
+    margin: 0 0 1.5rem;
+}
+
+.hero .button {
+    background: var(--mist);
+    color: var(--night);
+}
+
+.hero .button:hover {
+    background: var(--periwinkle);
+}
+
+/*  homepage sections styles */
+.intro,
+.highlights,
+.testimonials {
+    padding: 3.5rem var(--page-gutter);
+}
+
+.section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin-bottom: 2rem;
+}
+
+/* Intro: text and image (stacked on mobile) */
+.intro {
+    display: grid;
+    gap: 2rem;
+}
+
+.intro-text {
+    max-width: 60ch;
+}
+
+.intro-image img {
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+/* Highlights: six Bootstrap cards on a lavender background.
+   The Bootstrap grid (row / col classes in front-page.php) handles the
+   1 / 2 / 3 column layout, so these rules only restyle the cards. */
+.highlights {
+    background: var(--lavender);
+}
+
+/* Scoped to .highlights so the styles only affect these cards.
+   border: 0 removes Bootstrap's grey border; the mauve top echoes the
+   lit-up falls. overflow: hidden clips the image to the rounded corners. */
+.highlights .card {
+    background: var(--mist);
+    border: 0;
+    border-top: 4px solid var(--mauve);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(25, 42, 81, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Gentle lift on hover */
+.highlights .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(25, 42, 81, 0.16);
+}
+
+/* Same image shape on every card, even if the photos are different sizes */
+.highlights .card-img-top {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 0;
+}
+
+.highlights .card-body {
+    padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.highlights .card-title {
+    font-family: var(--font-heading);
+    font-size: 1.375rem;
+    color: var(--night);
+    margin-bottom: 0.5rem;
+}
+
+.highlights .card-text {
+    margin: 0;
+    color: var(--night);
+}
+
+/* Testimonials: quotes with a mauve line on the left */
+.testimonial-list {
+    display: grid;
+    gap: 2rem;
+}
+
+.testimonial {
+    margin: 0;
+    padding-left: 1.25rem;
+    border-left: 3px solid var(--mauve);
+}
+
+.testimonial p {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    margin: 0 0 0.75rem;
+}
+
+.testimonial cite {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+
+/* inner pages styles */
+.page-banner {
+    background: var(--lavender);
+    padding: 3rem var(--page-gutter);
+}
+
+.page-title {
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    margin: 0;
+}
+
+.page-featured-image img {
+    width: 100%;
+    height: clamp(240px, 45vh, 480px);
+    object-fit: cover;
+}
+
+.page-content {
+    padding: 3rem var(--page-gutter);
+}
+
+/* Keep lines of text a comfortable reading length */
+.page-content > * {
+    max-width: 70ch;
+}
+
+.page-content img {
+    border-radius: 4px;
+}
+
+/* footer styles*/
+.site-footer {
+    background: var(--night);
+    color: var(--lavender);
+    padding: 3rem var(--page-gutter) 1.5rem;
+}
+
+.footer-columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.footer-heading {
+    font-size: 1.125rem;
+    color: var(--mist);
+    margin-bottom: 0.75rem;
+}
+
+.footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.footer-links li + li {
+    margin-top: 0.4rem;
+}
+
+.footer-links a {
+    color: var(--lavender);
+    text-decoration: none;
+}
+
+.footer-links a:hover {
+    color: var(--mist);
+    text-decoration: underline;
+}
+
+.site-footer :focus-visible {
+    outline-color: var(--lavender);
+}
+
+.footer-copyright {
+    margin: 2.5rem 0 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(213, 198, 224, 0.3);
+    font-size: 0.875rem;
+}
+
+/* Hides text visually but keeps it available to screen readers */
+.screen-reader-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+
+
+/* responsive breakpoints styles*/
+
+/*
+ * Breakpoint: 768px (tablets and up)
+ * What changes: the main header row puts the site title, menu, and
+ * header tools on one row, the intro text sits beside its image, and
+ * the footer becomes 3 columns. (The highlight cards switch to 2 per
+ * row at this size through Bootstrap's col-md-6 class.)
+ * Why: below 768px, the title and 4 menu links (including the long
+ * "Food and Culture" link) can't fit on one row, and two-column layouts
+ * would squeeze the text into very short, hard-to-read lines. From
+ * 768px there is enough width for content to sit side by side.
+ */
+@media (min-width: 768px) {
+    .header-main {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .header-tools {
+        align-items: flex-end;
+    }
+
+    .intro {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+    }
+
+    .footer-columns {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/*
+ * Breakpoint: 1024px (desktop)
+ * What changes: the testimonials sit 3 in a row, and the homepage
+ * sections get more space above and below. (The highlight cards
+ * switch to 3 per row at Bootstrap's lg breakpoint through col-lg-4.)
+ * Why: three quotes side by side each need roughly 300px to keep the
+ * text readable. Below 1024px they would be too narrow, so they stay
+ * stacked until the screen is wide enough.
+ */
+@media (min-width: 1024px) {
+    .testimonial-list {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .intro,
+    .highlights,
+    .testimonials {
+        padding-top: 5rem;
+        padding-bottom: 5rem;
+    }
+}
+
+/*
+ * Reduced motion (not a screen-size breakpoint)
+ * What changes: button, icon, and card transitions are turned off, and
+ * the cards no longer lift on hover.
+ * Why: some visitors set their device to reduce motion, and this
+ * respects that setting.
+ */
+@media (prefers-reduced-motion: reduce) {
+    .button,
+    .social-links a,
+    .highlights .card {
+        transition: none;
+    }
+
+    .highlights .card:hover {
+        transform: none;
+    }
+}
+
+
+/* search styles */
+
+
+/*  Search form (base)  */
+.search-form {
+    max-width: 32rem;
+}
+
+.search-form__label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+.search-form__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.search-form__input {
+    flex: 1 1 10rem;
+    min-width: 0;
+    padding: 0.7rem 0.85rem;
+    font: inherit;
+    color: var(--night);
+    background: #fff;
+    border: 2px solid var(--mauve);
+    border-radius: 4px;
+}
+
+/* Matches the site's .button style */
+.search-form__button {
+    flex: 0 0 auto;
+    padding: 0.7rem 1.25rem;
+    font: inherit;
+    font-weight: 600;
+    color: var(--mist);
+    background: var(--night);
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.search-form__button:hover {
+    background: var(--periwinkle);
+    color: var(--night);
+}
+
+/*  Search form in the navy header  */
+.site-search .search-form__label {
+    color: var(--lavender);
+    font-size: 0.875rem;
+}
+
+.site-search .search-form__input {
+    padding: 0.45rem 0.7rem;
+    border-color: var(--lavender);
+}
+
+.site-search .search-form__button {
+    padding: 0.45rem 1rem;
+    background: var(--mist);     
+    color: var(--night);
+}
+
+.site-search .search-form__button:hover {
+    background: var(--periwinkle);
+}
+
+/*  Results page  */
+.search-header {
+    background: var(--lavender);  
+    padding: 3rem var(--page-gutter);
+}
+
+.search-header__title {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin: 0;
+    overflow-wrap: anywhere;      
+}
+
+.search-header__term {
+    font-style: italic;
+}
+
+.search-header__count {
+    margin: 0.5rem 0 0;
+}
+
+
+.search-results-page > .search-results-list,
+.search-results-page > .search-empty,
+.search-results-page > .navigation {
+    margin-left: var(--page-gutter);
+    margin-right: var(--page-gutter);
+}
+
+
+.search-results-list {
+    list-style: none;
+    padding: 2rem 0 0;
+    max-width: 70ch;
+}
+
+
+.search-result {
+    padding: 1.5rem 0;
+    border-bottom: 1px solid var(--lavender);
+}
+
+.search-result:first-child {
+    padding-top: 0;
+}
+
+.search-result__title {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+}
+
+.search-result__meta {
+    margin: 0 0 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--mauve);
+}
+
+.search-result__excerpt p {
+    margin: 0;
+}
+
+.search-results-page .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 2rem 0 3rem;
+}
+
+.search-results-page .page-numbers {
+    display: inline-block;
+    padding: 0.45rem 0.85rem;
+    border: 2px solid var(--mauve);
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.search-results-page .page-numbers.current,
+.search-results-page a.page-numbers:hover {
+    background: var(--night);
+    border-color: var(--night);
+    color: var(--mist);
+}
+
+.search-empty {
+    max-width: 70ch;
+    margin-top: 2.5rem;
+    margin-bottom: 3.5rem;
+    padding: 1.75rem;
+    background: #fff;
+    border-left: 4px solid var(--mauve);
+    border-radius: 4px;
+}
+
+.search-empty__title {
+    font-size: 1.5rem;
+}
+
+.search-empty__tips {
+    margin: 0.5rem 0 1.25rem;
+    padding-left: 1.25rem;
+}
+
+.search-empty .search-form {
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 480px) {
+    .search-form__row {
+        flex-direction: column;
+    }
+
+    .search-form__button {
+        width: 100%;
+    }
+
+    .search-empty {
+        padding: 1.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .search-form__button {
+        transition: none;
+    }
+}
+
+/* Contact phone bar (top of header) */
+.top-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 0 .5rem;
+  background: none;
+  font-size: .9rem;
+}
+.header-phone {
+  color: #f3e6ee;            
+  text-decoration: none;
+  white-space: nowrap;
+  opacity: .85;
+}
+.header-phone i { margin-right: .4rem; }
+.header-phone:hover,
+.header-phone:focus {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 576px) {
+  .top-bar { justify-content: center; }
+}
+
+/* Footer widget area */
+.footer-widgets {
+  padding-bottom: 2rem;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .2);
+}
+
+/* Contact line */
+.footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .75rem 2rem;
+  margin-top: 2rem;
+  font-size: .95rem;
+}
+.footer-contact a,
+.footer-contact span { color: #f3e6ee; text-decoration: none; }
+.footer-contact a:hover,
+.footer-contact a:focus { text-decoration: underline; text-underline-offset: 4px; }
+.footer-contact i { margin-right: .4rem; }
+
+
+/* Destination Quick Info (Footer widget) */
+.quick-info {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.quick-info-img {
+  width: 260px;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.quick-info-title {
+  margin: 0 0 .25rem;
+  font-size: 1.75rem;
+  color: #f3e6ee;
+}
+.quick-info-tagline {
+  margin: 0 0 1rem;
+  font-style: italic;
+  opacity: .85;
+}
+.quick-info-facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .4rem;
+}
+.quick-info-facts i {
+  width: 1.25rem;
+  margin-right: .4rem;
+  text-align: center;
+}
+
+/* Stack image above text on mobile */
+@media (max-width: 700px) {
+  .quick-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  .quick-info-img { width: 100%; max-width: 400px; }
+  .quick-info-facts { justify-items: center; }
+}
+
+
+/* [button] shortcode: Bootstrap button styled to match the theme */
+.btn.btn-primary {
+  display: inline-block;
+  padding: .75rem 1.75rem;
+  background: #b89ac8;        
+  color: #1e2a50;              
+  border: 2px solid #b89ac8;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: .02em;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(30, 42, 80, .15);
+  transition: background .2s, color .2s, transform .2s, box-shadow .2s;
+}
+.btn.btn-primary:hover,
+.btn.btn-primary:focus-visible {
+  background: #1e2a50;          
+  color: #f3e6ee;
+  border-color: #1e2a50;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(30, 42, 80, .25);
+}
+.btn.btn-primary:focus-visible {
+  outline: 3px solid #b89ac8;
+  outline-offset: 3px;
+}
+
+@media (max-width: 576px) {
+  .btn.btn-primary { display: block; text-align: center; }
+}
+
+
+/* 404 page styling */
+.error-404__code {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: clamp(4.5rem, 18vw, 8rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--mauve);
+}
+
+.error-404__lead {
+    font-size: 1.1875rem;
+}
+
+.error-404__search {
+    margin: 1.5rem 0 2rem;
+}
+
+.error-404__subtitle {
+    font-size: 1.375rem;
+    margin-top: 2.5rem;
+}
+
+.error-404__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.error-404__links a {
+    display: inline-block;
+    padding: 0.45rem 1rem;
+    border: 2px solid var(--mauve);
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.error-404__links a:hover {
+    background: var(--night);
+    border-color: var(--night);
+    color: var(--mist);
+}
+
+/* contact form styling */
+
+/* Contact Form 7: overrides to match the theme */
+
+/* Labels: bold like the search form label */
+.wpcf7 .form-label {
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+}
+
+/* Fields: mauve border like the search input (overrides Bootstrap's grey) */
+.wpcf7 .form-control {
+    padding: 0.7rem 0.85rem;
+    font: inherit;
+    color: var(--night);
+    background: #fff;
+    border: 2px solid var(--mauve);
+    border-radius: 4px;
+}
+
+.wpcf7 .form-control::placeholder {
+    color: var(--periwinkle);
+}
+
+/* Focus: replaces bootstraps blue glow with the themes mauve/lavender */
+.wpcf7 .form-control:focus {
+    border-color: var(--night);
+    box-shadow: 0 0 0 0.25rem var(--lavender);
+    outline: none;
+}
+
+/* Field with an error */
+.wpcf7 .form-control.wpcf7-not-valid {
+    border-color: #b3261e;
+}
+
+/* Error text under a field */
+.wpcf7 .wpcf7-not-valid-tip {
+    margin-top: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #b3261e;
+}
+
+/* Message box after submitting */
+.wpcf7 form .wpcf7-response-output {
+    margin: 1.5rem 0 0;
+    padding: 0.85rem 1rem;
+    border: 0;
+    border-left: 4px solid var(--mauve);
+    border-radius: 4px;
+    background: #fff;
+}
+
+
+/* green and red text for when a message works and doesn't work */
+.wpcf7 form.sent .wpcf7-response-output {
+    border-left-color: #2e7d4f;   
+}
+
+.wpcf7 form.invalid .wpcf7-response-output,
+.wpcf7 form.failed .wpcf7-response-output {
+    border-left-color: #b3261e;  
+}
+
+/* to keep the form confortable with bigger screens */
+.wpcf7 {
+    max-width: 40rem;
+}
